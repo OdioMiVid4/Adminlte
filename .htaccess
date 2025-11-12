@@ -1,0 +1,13 @@
+# Activar motor de reescritura
+RewriteEngine On
+
+# Base del proyecto (ajusta si el nombre de la carpeta es distinto)
+RewriteBase /Gestion_Inventarios/
+
+# Ignorar archivos y carpetas existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirigir URLs amigables a index.php
+RewriteRule ^([a-zA-Z0-9_/]+)$ index.php?Pages=$1 [L,QSA]
+
